@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+:root { --blue: #123b8b; --blue2: #1c55bd; --gold: #d6a83e; --ink: #14213d; --muted: #64718a; --pale: #f3f7ff; --line: #e5eaf3; }
+
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: Inter, Arial, sans-serif; color: var(--ink); line-height: 1.65; background: rgb(255, 255, 255); }
+
+a { text-decoration: none; color: inherit; }
+
+.container { width: min(1120px, 92%); margin: auto; }
+
+.topbar { background: rgb(11, 40, 99); color: rgb(232, 239, 255); font-size: 13px; padding: 8px 0px; }
+
+.topbar .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+header { position: sticky; top: 0px; z-index: 10; background: rgba(255, 255, 255, 0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+
+nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+.brand { display: flex; align-items: center; gap: 11px; font-family: Poppins, sans-serif; font-weight: 800; color: var(--blue); font-size: 21px; letter-spacing: 0.3px; }
+
+.brand-mark { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: rgba(18, 59, 139, 0.19) 0px 8px 18px; border: 1px solid rgb(226,232,244); }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.brand small { display: block; font: 600 9px Inter, sans-serif; letter-spacing: 1.6px; color: rgb(107, 120, 145); margin-top: -5px; }
+
+.navlinks { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 600; color: rgb(64, 80, 107); }
+
+.navlinks a:hover { color: var(--blue2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 9px; background: var(--blue); color: white; font-weight: 700; font-size: 14px; border: 1px solid var(--blue); transition: 0.2s; }
+
+.btn:hover { background: var(--blue2); transform: translateY(-2px); }
+
+.btn.outline { background: white; color: var(--blue); border-color: rgb(203, 215, 238); }
+
+.menu { display: none; background: none; border: 0px; font-size: 25px; color: var(--blue); }
+
+.hero { background: radial-gradient(circle at 85% 25%, rgb(220, 233, 255) 0px, transparent 32%), linear-gradient(120deg, rgb(248, 250, 255), rgb(237, 243, 255)); padding: 92px 0px 82px; overflow: hidden; }
+
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 54px; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); background: rgb(228, 237, 255); padding: 7px 12px; border-radius: 30px; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+
+h1, h2, h3 { font-family: Poppins, Inter, sans-serif; line-height: 1.2; }
+
+h1 { font-size: clamp(38px, 5.2vw, 62px); letter-spacing: -1.8px; margin: 20px 0px; }
+
+h1 span { color: var(--blue2); }
+
+.hero p { max-width: 570px; color: var(--muted); font-size: 16px; }
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+.trustline { margin-top: 25px; color: rgb(102, 116, 140); font-size: 12px; }
+
+.visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+
+.orb { width: 300px; height: 300px; border-radius: 50%; background: linear-gradient(145deg, rgb(23, 70, 157), rgb(57, 130, 238)); box-shadow: rgba(22, 72, 155, 0.25) 0px 25px 65px; display: grid; place-items: center; color: white; text-align: center; position: relative; }
+
+.orb::before, .orb::after { content: ""; position: absolute; border: 1px solid rgb(110, 156, 233); border-radius: 50%; inset: -24px; }
+
+.orb::after { inset: -48px; border-color: rgb(181, 201, 238); }
+
+.orb-inner { font-family: Poppins, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.15; }
+
+.orb-inner small { display: block; font: 600 11px Inter, sans-serif; letter-spacing: 2px; margin-top: 12px; color: rgb(217, 231, 255); }
+
+.float-card { position: absolute; background: white; border: 1px solid rgb(229, 235, 246); border-radius: 13px; padding: 13px 16px; box-shadow: rgba(24, 58, 114, 0.09) 0px 15px 35px; font-size: 12px; font-weight: 700; color: rgb(51, 67, 95); }
+
+.float-card b { display: block; color: var(--blue); font-size: 18px; }
+
+.fc1 { top: 34px; left: 0px; }
+
+.fc2 { right: -5px; bottom: 55px; }
+
+.fc3 { left: 10px; bottom: 30px; }
+
+section { padding: 82px 0px; }
+
+.section-head { text-align: center; max-width: 680px; margin: 0px auto 42px; }
+
+.section-head .eyebrow { margin-bottom: 13px; }
+
+h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 13px; letter-spacing: -0.7px; }
+
+.section-head p, .muted { color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.service { border: 1px solid var(--line); border-radius: 15px; padding: 25px; background: white; transition: 0.2s; }
+
+.service:hover { transform: translateY(-5px); box-shadow: rgba(24, 58, 114, 0.063) 0px 16px 35px; border-color: rgb(198, 214, 242); }
+
+.service.featured { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; background: linear-gradient(135deg, #f4f8ff, #ffffff); border-color: rgb(198, 214, 242); }
+.service.featured .service-icon { margin-bottom: 0; flex-shrink: 0; }
+.service.featured .feat-body { flex: 1; }
+.service.featured .feat-link { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; }
+@media (max-width: 700px) { .service.featured { flex-direction: column; align-items: flex-start; gap: 14px; } }
+
+.service ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.service li { font-size: 13px; color: var(--ink, #1d2a44); padding: 4px 0 4px 22px; position: relative; line-height: 1.45; }
+.service li::before { content: "\2713"; position: absolute; left: 0; color: #1f9d55; font-weight: 800; }
+.service .get { margin-top: 14px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); }
+.price { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.price b { display: block; font-family: Poppins, sans-serif; font-size: 20px; color: var(--blue); margin-top: 2px; }
+.price-note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+.service.featured .feat-body ul { columns: 2; column-gap: 28px; }
+.service.featured .price-row { display: flex; gap: 28px; flex-wrap: wrap; }
+.service.featured .price-row .price { flex: 1; min-width: 150px; }
+@media (max-width: 700px) { .service.featured .feat-body ul { columns: 1; } }
+
+.service-icon { width: 48px; height: 48px; border-radius: 13px; background: rgb(234, 241, 255); color: var(--blue); display: grid; place-items: center; font-size: 22px; margin-bottom: 18px; }
+
+.service h3 { font-size: 17px; margin-bottom: 9px; }
+
+.service p { font-size: 13px; color: var(--muted); }
+
+.about { background: var(--pale); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+
+.about-panel { background: linear-gradient(145deg, rgb(18, 59, 139), rgb(38, 114, 223)); border-radius: 20px; padding: 38px; color: white; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.about-panel h3 { font-size: 27px; max-width: 330px; }
+
+.about-panel p { color: rgb(220, 232, 255); font-size: 14px; }
+
+.about-copy h2 { margin: 15px 0px; }
+
+.checks { list-style: none; margin-top: 20px; display: grid; gap: 12px; }
+
+.checks li { font-size: 14px; color: rgb(64, 80, 107); }
+
+.checks li::before { content: "✓"; color: rgb(27, 102, 202); font-weight: 900; margin-right: 10px; }
+
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.why { padding: 22px 17px; border: 1px solid var(--line); border-radius: 13px; }
+
+.why strong { display: block; font-family: Poppins, sans-serif; margin: 8px 0px; }
+
+.why p { font-size: 12px; color: var(--muted); }
+
+.process { background: rgb(248, 250, 255); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.step { background: white; border: 1px solid var(--line); padding: 22px; border-radius: 14px; }
+
+.step span { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
+
+.step h3 { font-size: 17px; margin: 9px 0px; }
+
+.step p { font-size: 12px; color: var(--muted); }
+
+.founder { display: flex; gap: 22px; align-items: center; max-width: 760px; margin: auto; background: rgb(255, 255, 255); border: 1px solid var(--line); padding: 25px; border-radius: 16px; }
+
+.avatar { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 50%; background: rgb(231, 239, 255); color: var(--blue); display: grid; place-items: center; font: 800 25px Poppins; }
+
+.founder h3 { font-size: 20px; }
+
+.founder p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+.contact { background: rgb(12, 44, 110); color: white; }
+
+.contact .section-head p { color: rgb(210, 222, 245); }
+
+.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 35px; align-items: start; }
+
+.contact-info h3 { font-size: 23px; margin-bottom: 13px; }
+
+.contact-info p { color: rgb(210, 222, 245); font-size: 14px; margin-bottom: 20px; }
+
+.contact-item { padding: 13px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-size: 13px; color: rgb(228, 236, 255); }
+
+.contact-item b { display: block; color: white; margin-bottom: 3px; }
+
+form { background: white; color: var(--ink); padding: 27px; border-radius: 16px; display: grid; gap: 13px; }
+
+label { font-size: 12px; font-weight: 700; color: rgb(67, 81, 106); }
+
+input, select, textarea { width: 100%; margin-top: 5px; padding: 12px; border: 1px solid rgb(220, 227, 239); border-radius: 8px; font: 14px Inter; outline: none; }
+
+input:focus, select:focus, textarea:focus { border-color: rgb(71, 123, 209); box-shadow: rgba(71, 123, 209, 0.098) 0px 0px 0px 3px; }
+
+textarea { min-height: 100px; resize: vertical; }
+
+form .btn { width: 100%; cursor: pointer; }
+
+.form-note { font-size: 11px; color: rgb(113, 128, 154); }
+
+footer { background: rgb(7, 30, 76); color: rgb(197, 211, 238); padding: 24px 0px; font-size: 12px; }
+
+footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+@media (max-width: 850px) {
+  .navlinks { gap: 13px; }
+  .navlinks a:not(.btn) { display: none; }
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .visual { min-height: 340px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .why-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .topbar .container { justify-content: center; }
+  .navlinks { display: none; position: absolute; top: 76px; left: 0px; right: 0px; background: white; padding: 18px 5%; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+  .navlinks.open { display: flex; }
+  .navlinks a:not(.btn) { display: block; padding: 7px; }
+  .menu { display: block; }
+  .hero { padding: 65px 0px 50px; }
+  .hero-grid { gap: 15px; }
+  .visual { min-height: 300px; }
+  .orb { width: 220px; height: 220px; }
+  .orb-inner { font-size: 29px; }
+  .fc1 { left: -2px; top: 10px; }
+  .fc2 { right: -2px; bottom: 30px; }
+  .fc3 { left: -2px; bottom: 0px; }
+  .cards, .why-grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 62px 0px; }
+  .founder { align-items: flex-start; padding: 18px; }
+  .avatar { width: 58px; height: 58px; flex-basis: 58px; }
+  .about-panel { padding: 27px; min-height: 260px; }
+}
+</style>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORYON AI Digital Business Solutions helps businesses manage reports, employees, inventory, customer support and business documentation.">
+  <title>ORYON AI | Digital Business Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Practical digital support for growing businesses</span><span>Serving India • Morena • Gwalior</span></div></div>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home"><span class="brand-mark"><img src="data:image/jpeg;base64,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" alt="ORYON AI logo"></span><span>ORYON AI<small>DIGITAL BUSINESS SOLUTIONS</small></span></a>
+        <button class="menu" aria-label="Open menu">☰</button>
+        <div class="navlinks">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#process">Our Process</a><a href="#contact" class="btn">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Smarter work starts here</span>
+          <h1>Make your business work <span>smarter.</span></h1>
+          <p>ORYON AI helps businesses organise daily operations with clear reports, reliable records, customer support and practical digital solutions.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Discuss Your Requirement →</a><a class="btn outline" href="#services">Explore Services</a></div>
+          <div class="trustline">Simple processes • Clear communication • Business-focused support</div>
+        </div>
+        <div class="visual" aria-label="ORYON AI business solutions illustration">
+          <div class="orb"><div class="orb-inner">ORYON<br>AI<small>BUSINESS SOLUTIONS</small></div></div>
+          <div class="float-card fc1"><b>01</b>Organised records</div>
+          <div class="float-card fc2"><b>02</b>Better visibility</div>
+          <div class="float-card fc3"><b>03</b>Time-saving workflows</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">What we do</span><h2>Services that keep business moving</h2><p>From everyday records to customer communication, get practical support for important business tasks.</p></div>
+        <div class="cards">
+          <article class="service"><div class="service-icon">▦</div><h3>Business Reporting</h3><p>We turn your daily sales and expenses into clear reports, so you always know how your business is doing.</p><div class="get">What you get</div><ul><li>Daily sales and expense sheet</li><li>Monthly summary report</li><li>Simple Excel dashboard with charts</li><li>Profit and loss at a glance</li></ul><div class="price">Starting from<b>₹1,000</b>per month &bull; first setup included</div></article>
+          <article class="service"><div class="service-icon">♙</div><h3>Employee Management</h3><p>No more paper registers. Keep staff attendance and salary in one neat file.</p><div class="get">What you get</div><ul><li>Monthly attendance sheet</li><li>Automatic salary calculation</li><li>Employee details record</li><li>Leave and overtime tracking</li></ul><div class="price">Starting from<b>₹1,000</b>per month &bull; first setup included</div></article>
+          <article class="service"><div class="service-icon">▤</div><h3>Inventory Management</h3><p>Know exactly how much stock you have, what sold, and what to order next.</p><div class="get">What you get</div><ul><li>Stock in and stock out record</li><li>Purchase and sales entries</li><li>Low-stock alert</li><li>Current stock report</li></ul><div class="price">Starting from<b>₹1,000</b>per month &bull; first setup included</div></article>
+          <article class="service"><div class="service-icon">✉</div><h3>Customer Support</h3><p>Reply to customers faster and never lose track of an enquiry.</p><div class="get">What you get</div><ul><li>WhatsApp Business setup</li><li>Ready replies for common questions</li><li>Enquiry, feedback and complaint record</li><li>Order status update format</li></ul><div class="price">Starting from<b>₹2,500</b>one-time setup</div></article>
+          <article class="service"><div class="service-icon">▧</div><h3>Billing &amp; Documentation</h3><p>Professional bills and a clear record of who has paid and who has not.</p><div class="get">What you get</div><ul><li>Invoice and bill format with your name</li><li>Purchase and payment record</li><li>Pending payment list</li><li>PDF copies ready to share</li></ul><div class="price">Starting from<b>₹1,500</b>per month &bull; first setup included</div></article>
+          <article class="service"><div class="service-icon">✧</div><h3>AI &amp; Automation</h3><p>Let simple tools do repeated work for you, so your time goes to your customers.</p><div class="get">What you get</div><ul><li>Automatic reply or confirmation email</li><li>Enquiries saved in one place</li><li>WhatsApp or email alerts for you</li><li>We explain how to use it</li></ul><div class="price">Starting from<b>₹7,500</b>one-time setup</div></article>
+          <article class="service featured"><div class="service-icon">⌘</div><div class="feat-body"><h3>Website Development</h3><p>Get your business online with a clean, mobile-friendly website that customers can find and trust.</p><div class="get">What you get</div><ul><li>Modern design that works on every phone</li><li>Enquiry form that sends you an email</li><li>WhatsApp contact button</li><li>Your logo, services and contact details</li><li>Free hosting on a simple web address</li><li>Help to publish it and share the link</li></ul><div class="price-row"><div class="price">Landing page (1 page)<b>from ₹4,000</b>one-time</div><div class="price">Business website (up to 5 pages)<b>from ₹7,500</b>one-time</div></div><a class="feat-link" href="#contact">Get your website built →</a></div></article>
+        </div>
+        <p class="price-note">Reporting, Employee, Inventory and Billing services are monthly plans: you pay every month for regular work, and the first setup is included. Customer Support, AI &amp; Automation and Website Development are one-time setup prices. These are starting prices, and the final price depends on how much work you need. Your own domain name (like yourname.com) is extra. Ask us for a free quote.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><span class="eyebrow" style="background:#ffffff20;color:#fff">About ORYON AI</span><h3>Helping businesses bring clarity to everyday work.</h3><p>Useful digital support, built around real business needs.</p></div>
+        <div class="about-copy"><span class="eyebrow">Who we are</span><h2>Digital support made practical.</h2><p class="muted">ORYON AI Digital Business Solutions focuses on helping small businesses and growing teams manage routine work in a more organised way. Our aim is to make business information easier to maintain, understand and use.</p><ul class="checks"><li>Easy-to-maintain business records</li><li>Clear reporting and documentation</li><li>Responsive customer communication</li><li>Practical use of digital and AI tools</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Why work with us</span><h2>Focused on the details that matter</h2><p>Dependable support begins with understanding your process and keeping the work clear.</p></div>
+        <div class="why-grid">
+          <div class="why"><div class="service-icon">✓</div><strong>Accuracy</strong><p>Careful record keeping and organised information.</p></div>
+          <div class="why"><div class="service-icon">◎</div><strong>Clarity</strong><p>Reports and documents that are easy to follow.</p></div>
+          <div class="why"><div class="service-icon">↗</div><strong>Flexibility</strong><p>Support shaped around your business requirements.</p></div>
+          <div class="why"><div class="service-icon">◇</div><strong>Improvement</strong><p>Practical tools and better ways to manage routine tasks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">How it works</span><h2>A simple process from start to finish</h2><p>We keep each step straightforward, so you know what happens next.</p></div>
+        <div class="steps">
+          <div class="step"><span>STEP 01</span><h3>Understand</h3><p>We discuss your business needs and the work you want support with.</p></div>
+          <div class="step"><span>STEP 02</span><h3>Plan</h3><p>We agree on the required records, format, process and deliverables.</p></div>
+          <div class="step"><span>STEP 03</span><h3>Deliver</h3><p>We complete the agreed work and share it in a clear format.</p></div>
+          <div class="step"><span>STEP 04</span><h3>Improve</h3><p>We review feedback and make practical improvements where needed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Founder</span><h2>Meet the person behind ORYON AI</h2></div>
+        <div class="founder"><div class="avatar">JM</div><div><h3>Jatin Mahor</h3><p>Founder, ORYON AI Digital Business Solutions</p><p>Focused on practical digital services, organised business operations and making everyday work simpler through useful technology.</p></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow" style="background:#ffffff20;color:#fff">Let's connect</span><h2>Tell us what your business needs.</h2><p>Share a few details and start a conversation with ORYON AI.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>Let’s discuss your requirement.</h3><p>We provide online support across India, with a local focus on Morena and Gwalior, Madhya Pradesh.</p><div class="contact-item"><b>Email</b>mahorjatin91@gmail.com</div><div class="contact-item"><b>Service Area</b>India-wide online • Morena • Gwalior</div><div class="contact-item"><b>Business</b>ORYON AI Digital Business Solutions</div></div>
+          <form id="enquiryForm">
+            <label>Your name<input id="name" required="" placeholder="Enter your name"></label>
+            <label>Email address<input id="email" type="email" required="" placeholder="you@example.com"></label>
+            <label>WhatsApp number<input id="phone" type="tel" required="" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></label>
+            <label>Service required<select id="service" required=""><option value="">Choose a service</option><option>Business Reporting</option><option>Employee Management</option><option>Inventory Management</option><option>Customer Support</option><option>Billing &amp; Documentation</option><option>AI &amp; Automation</option><option>Website Development</option><option>Other</option></select></label>
+            <label>Tell us about your requirement<textarea id="message" required="" placeholder="Briefly describe what you need..."></textarea></label>
+            <button class="btn" type="submit" id="submitBtn">Send Enquiry →</button>
+            <div id="formStatus" style="display:none;font-size:13px;padding:12px;border-radius:8px"></div>
+            <p class="form-note">Share your details and we will get back to you soon.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><span>© <span id="year">2026</span> ORYON AI Digital Business Solutions. All rights reserved.</span><span>Built for clearer, smarter business operations.</span></div></footer>
+  
+
+
+<script>
+document.querySelector('.menu').addEventListener('click',function(){document.querySelector('.navlinks').classList.toggle('open');});
+document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.navlinks').classList.remove('open');});});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('enquiryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var NOTIFY_EMAIL='mahorjatin91@gmail.com';
+  var ACCESS_KEY='38340f11-610f-4700-9320-2e3d52e51834'; // Web3Forms se mili key yahan paste karo
+  var WA_NUMBER='918770597873'; // apna WhatsApp number yahan likho: 91 + 10 digit, bina + ya space
+  var form=e.target, btn=document.getElementById('submitBtn'), st=document.getElementById('formStatus');
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var name=g('name'), service=g('service');
+  var payload={
+    name:name, email:g('email'), phone:g('phone'), service:service, message:g('message'),
+    submitted_at:new Date().toISOString(),
+    _subject:'New enquiry: '+service+' - '+name,
+    _template:'table', _captcha:'false'
+  };
+  btn.disabled=true; btn.textContent='Sending...';
+  st.style.display='none';
+  // Make.com webhook (WhatsApp notification ke liye) - alag se bhejta hai, fail ho to bhi form chalega
+  try{
+    var MAKE_URL='https://hook.eu1.make.com/pftnddhyhf0ulb8p76oin0bv8jf8tilo';
+    var md=new URLSearchParams();
+    md.append('name',name); md.append('email',g('email')); md.append('phone',g('phone'));
+    md.append('service',service); md.append('message',g('message')); md.append('submitted_at',payload.submitted_at);
+    md.append('whatsapp',g('phone')); md.append('requirement',g('message')); md.append('date',new Date().toLocaleDateString('en-IN'));
+    fetch(MAKE_URL,{method:'POST',mode:'no-cors',body:md}).catch(function(){});
+  }catch(err){}
+  payload.access_key=ACCESS_KEY;
+  payload.subject='New enquiry: '+service+' - '+name;
+  payload.from_name='ORYON AI Website';
+  delete payload._subject; delete payload._template; delete payload._captcha;
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  })
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(res){
+    if(!res.ok || res.j.success!==true){throw new Error('failed');}
+    st.style.display='block'; st.style.background='#e8f7ee'; st.style.color='#146c3a';
+    var html='Thank you! Your enquiry has been received. We will contact you soon.';
+    if(WA_NUMBER.indexOf('X')===-1){
+      var msg='Hello ORYON AI, I am '+name+'. I just sent an enquiry for '+service+'.';
+      html+=' <a href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="color:#123b8b;font-weight:700">Chat with us on WhatsApp \u2192</a>';
+    }
+    st.innerHTML=html;
+    form.reset();
+  })
+  .catch(function(){
+    st.style.display='block'; st.style.background='#fdecec'; st.style.color='#b42318';
+    st.textContent='Sorry, something went wrong. Please try again or email '+NOTIFY_EMAIL+'.';
+  })
+  .finally(function(){btn.disabled=false; btn.textContent='Send Enquiry \u2192';});
+});
+</script>
+</body></html>
